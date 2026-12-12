@@ -28,9 +28,9 @@ Get the file for your system from the **[latest release](../../releases/latest)*
 
 | System | File | |
 |---|---|---|
-| **Windows 10 / 11** (64-bit) | `GW2-PerformanceInspector-1.7.0-Windows.zip` | unzip, double-click the .exe |
-| **Linux** (64-bit, glibc 2.35+: Ubuntu 22.04+, Debian 12+, Mint 21+, Fedora 36+, Arch, CachyOS, Garuda, …) | `GW2-PerformanceInspector-1.7.0-Linux.AppImage` | one file, make it executable |
-| **In-game overlay** (optional, Windows game client – also under Proton / Wine) | `GW2-PerformanceInspector-Overlay-1.7.0.zip` | `arcdps_gw2pi.dll` – into `addons/` with Nexus, into the game folder with arcdps only |
+| **Windows 10 / 11** (64-bit) | `GW2-PerformanceInspector-1.8.0-Windows.zip` | unzip, double-click the .exe |
+| **Linux** (64-bit, glibc 2.35+: Ubuntu 22.04+, Debian 12+, Mint 21+, Fedora 36+, Arch, CachyOS, Garuda, …) | `GW2-PerformanceInspector-1.8.0-Linux.AppImage` | one file, make it executable |
+| **In-game overlay** (optional, Windows game client – also under Proton / Wine) | `GW2-PerformanceInspector-Overlay-1.8.0.zip` | `arcdps_gw2pi.dll` – into `addons/` with Nexus, into the game folder with arcdps only |
 
 Both are complete: no Python, no installer, no admin rights. Your logs, stats and settings stay on your PC.
 
@@ -45,8 +45,8 @@ Both are complete: no Python, no installer, no admin rights. Your logs, stats an
 
 ### Linux
 ```bash
-chmod +x GW2-PerformanceInspector-1.7.0-Linux.AppImage
-./GW2-PerformanceInspector-1.7.0-Linux.AppImage
+chmod +x GW2-PerformanceInspector-1.8.0-Linux.AppImage
+./GW2-PerformanceInspector-1.8.0-Linux.AppImage
 ```
 Or right-click the file → *Properties* → *Allow executing as program*, then double-click it.
 If nothing happens, install FUSE 2 once (`sudo apt install libfuse2` – on Ubuntu 24.04: `libfuse2t64`,
@@ -92,15 +92,17 @@ Drop in your arcdps logs and every fight becomes numbers you can act on:
   compared only with other roaming fights, never with squad fights.
 * **A built-in parser that matches Elite Insights** – checked player by player: damage, cleanses, CC, deaths, downs
   and dodges match exactly, boons, strips, healing and down contribution within 1 %.
-* **An AI assistant** that explains fights, reports and game mechanics – built-in answers by default, an optional
-  local AI that runs on your PC (nothing is sent away).
+* **Share a log** – post a session or a parsed log to Discord as a link to an online page, as the HTML file, or both
+  (you set up the hosting yourself: a GitHub repository, optionally with Cloudflare Pages).
+* **A commander summary with bomb timing** – the squad's bombs and boon strips on one chart, and who was in sync with
+  each bomb and who missed it.
 
 ### Simple or Expert – you choose
 
 **Simple mode** (the default) keeps it to the basics: the **Overview** with your six key numbers – boon duration,
 healing, damage, condition damage, strips out and strips in – for all your fights or a single fight, each next to
 the average of your class and your squad. Plus My Raids (with the live session), Compare, Import & Library, the Log
-Parser, the AI Assistant, the basic settings (incl. clearing your data) and About.
+Parser, the basic settings (incl. clearing your data) and About.
 
 Double-click any Overview panel for the details: a chart over your fights (or second by second for one fight) and
 the ranking of the squad.
@@ -108,7 +110,7 @@ the ranking of the squad.
 ![Overview details](screenshots/overview-details.png)
 
 **Expert mode** shows every page and setting in four groups: *Overview* (Overview, Dashboard, Players, Compare,
-My Raids), *My performance* (Performance Review, Support & Defense, Offensive & Strips, Deaths & Positioning,
+My Raids), *My performance* (Support & Defense, Offensive & Strips, Deaths & Positioning,
 Inspect Me), *Fights & logs* (Import & Library, Log Parser, Fights, Log Summary) and *Tools*. Switch any time with
 the button next to ◀ ▶ at the top of the navigation.
 
@@ -134,9 +136,9 @@ of your last fight and *Rate me for*), Raid Night, Leaderboards, Squad Lead, Squ
 composition – as panels you arrange yourself.
 
 ### Inspect Me – your own improvement
-**Your share of the squad** (your part of the squad's healing, stability, damage … per fight, against what your
-role usually brings), a **Practice plan** with three targets for your next session, plus Trends, Progress and the
-Skill Coach (BETA).
+**What you gave your squad** (your healing, stability, damage … per character, spec and role, with your usual
+rank), a **Practice plan** with three targets for your next session, plus Trends, Progress (personal bests with
+reference points) and a Skill usage panel.
 
 ### Players – everyone you fought with
 Click any player to see all their stats in category tabs, compared with the average and the top 10 % of their class.
@@ -159,12 +161,10 @@ moment with class icons, your position and the commander tag.
 
 ![Deaths & Positioning](screenshots/deaths-replay.png)
 
-### Fight reports with the AI Coach
+### Fight reports
 Every fight opens as a report with tabs (Overview, Squad, Offense, Support, Defense, Boons, Enemies, Players). The
-**AI Coach** explains the tab you are looking at and sums up every column: your value and rank, the average and
-the top performer.
-
-![Fight report with AI Coach](screenshots/ai-coach.png)
+tabs show your value and rank, the squad's average and the top performer; the Commander Summary adds bomb timing,
+incoming strips and squad cohesion.
 
 ### Log Summary and the Log Parser
 TopStats-style tables for a whole session, and the **Log Parser** that turns a play session into a shareable report
@@ -176,13 +176,11 @@ workspace: parsing never changes your stats.
 
 ![Log Parser](screenshots/log-parser.png)
 
-### Trends and the Performance Review
-Follow your stats over time with role-based trend cards (on Inspect Me), and get a full review with benchmarks that
-adjust to the players in your logs.
+### Trends
+Follow your stats over time with role-based trend cards (on Inspect Me), next to your personal bests, what you gave
+your squad and your skill usage compared with other players of your class.
 
 ![Trends](screenshots/trends.png)
-
-![Performance Review](screenshots/performance-review.png)
 
 ### Raid Night – for commanders
 One evening on one page (a panel of My Raids): results, who carried (top 3 per job), who died most and the likely
@@ -200,7 +198,7 @@ in Discord.
 
 ### And more
 Squads & Guilds (win rates by map, size, commander and time, guild rosters), History with session charts (a tab of
-Fights), Progress with goals and personal bests, Skill Coach with build checks and cooldown usage, notes on play
+Fights), Progress with goals and personal bests, Skill usage per class and role, notes on play
 sessions and logs, players in a floating window or added to Compare from anywhere, back / forward navigation, log
 folders with a fight library and log sessions, pages you arrange yourself (panels you drag into place), an in-game
 overlay (arcdps / Nexus) to start log sessions, see the live session and parse from inside the game – and maybe a
@@ -215,7 +213,6 @@ day when the app starts):
 
 | Extra | What for | Needs |
 |---|---|---|
-| Local AI (Qwen via llama.cpp) | AI Coach and AI Assistant with a real language model (Settings → AI, Expert mode) | 1.2 GB (Light) or 2.6 GB (Standard) download; runs on your graphics card or CPU |
 | Elite Insights | EI Log Combiner, Legacy TopStats, TopStatsAIO, Compare, EI fight pages | .NET 10 – when it is not installed, the app downloads Microsoft's runtime into its own tools folder (no Wine) |
 | EI Log Combiner (TopStats) | TopStats session reports | Windows: nothing (TopStats.exe); Linux: `python3` installed on the PC |
 | Legacy TopStats | the older TopStats WvW Log Review | `python3` installed on the PC (Windows and Linux) |
@@ -225,7 +222,7 @@ day when the app starts):
 
 Everything runs on your computer. Your logs, stats and settings stay in your user folder. The app only goes online
 to download game data and icons (official Guild Wars 2 API and render service, Guild Wars 2 wiki), the optional
-AI model (Hugging Face), the parser tools you use (from their GitHub releases, plus Microsoft's .NET runtime for
+parser tools you use (from their GitHub releases, plus Microsoft's .NET runtime for
 Elite Insights) and – if you choose to – dps.report pages.
 A GW2 API key is optional and stays on your PC.
 
@@ -238,7 +235,7 @@ A GW2 API key is optional and stays on your PC.
 * **Healing is 0** – healing and barrier only exist in logs recorded with the arcdps *healing stats* addon.
 * **Enemy players have no names** – combat logs never contain them; enemies are shown by team colour.
 * **Check your download** – every file has a `.sha256` next to it:
-  Linux `sha256sum -c GW2-PerformanceInspector-1.7.0-Linux.AppImage.sha256` ·
+  Linux `sha256sum -c GW2-PerformanceInspector-1.8.0-Linux.AppImage.sha256` ·
   Windows (PowerShell) `Get-FileHash GW2-PerformanceInspector-*-Windows.zip` and compare.
 
 Found a bug or have an idea? Contact **Tenga** ([GitHub: t3ng4](https://github.com/t3ng4)). In the app,
